@@ -188,6 +188,14 @@ docker compose up --detach --build
 
 When the container starts, it automatically runs the complete Chromium suite, writes reports to the host `reports/` directory, records the Playwright exit code, and then remains running.
 
+After the run finishes, whether it passes or fails, the container automatically serves the newest HTML report at:
+
+```text
+http://localhost:8888
+```
+
+Port `8888` must be available on the host. The report server binds to `0.0.0.0:8888` inside the container and Compose publishes `8888:8888`, so the report is also reachable through the host's network interfaces. Playwright reports can contain test data, screenshots, and traces; use this mapping only on a trusted network or restrict it with host firewall rules.
+
 Check the container and follow the test output:
 
 ```bash
@@ -202,6 +210,8 @@ docker compose exec tests cat /tmp/playwright-exit-code
 ```
 
 Exit code `0` means the suite passed. Any other value means the run failed.
+
+Open `http://localhost:8888` in a browser to inspect the same run's HTML report. Starting another test with `docker compose exec` creates a new report but does not restart the automatic report server; restart the container when you want it to serve the newest report from a later manual run.
 
 ### Work with the running container
 
@@ -316,6 +326,8 @@ Docker mounts `/app/reports` to the host `reports/` directory, so container repo
 | `PW_SETTINGS` | Alternate Playwright settings JSON file | `playwright.settings.json` |
 | `CI` | Force headless execution when set to `true` | Not set locally |
 | `MAILSLURP_API_KEY` | Authenticate MailSlurp-backed email tests; required when the email fixture is used and by Docker Compose | No default |
+| `REPORT_HOST` | Interface used by the container report server | `0.0.0.0` in Docker |
+| `REPORT_PORT` | Port used by the container report server | `8888` in Docker |
 | `E2E_BROWSER` | Browser used by the automatic Docker run | `chromium` |
 | `E2E_IMAGE` | Image used by Docker Compose | `tsframework-e2e:local` |
 | `COMPOSE_PROJECT_NAME` | Isolate Compose resources | `tsframework` |

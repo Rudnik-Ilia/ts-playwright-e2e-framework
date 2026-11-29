@@ -1,5 +1,10 @@
 export type TestCommandMode = "run" | "list" | "debug";
 
+export interface ReportCommandOptions {
+  readonly host?: string;
+  readonly port?: number;
+}
+
 export interface TestCommandOptions {
   readonly smoke?: boolean;
   readonly regression?: boolean;

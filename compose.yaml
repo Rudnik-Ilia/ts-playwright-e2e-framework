@@ -13,5 +13,9 @@ services:
       CI: "true"
       E2E_BROWSER: ${E2E_BROWSER:-chromium}
       MAILSLURP_API_KEY: ${MAILSLURP_API_KEY:?MAILSLURP_API_KEY is required}
+      REPORT_HOST: "0.0.0.0"
+      REPORT_PORT: "8888"
+    ports:
+      - "8888:8888"
     volumes:
       - ./reports:/app/reports

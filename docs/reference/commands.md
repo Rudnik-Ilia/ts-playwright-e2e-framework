@@ -175,6 +175,12 @@ npm run qa -- report reports/<report-id>/html
 npm run qa -- report reports/<report-id>/html/index.html
 ```
 
+Serve a report on an explicit interface and port:
+
+```bash
+npm run qa -- report --host 0.0.0.0 --port 8888
+```
+
 The report resolver validates the path and fails clearly when a report does not exist.
 
 Configured output:
@@ -266,6 +272,8 @@ Framework-level variables currently used by committed runtime files:
 | `PW_SETTINGS` | Select an alternate Playwright settings JSON file |
 | `CI` | Force headless Playwright execution when equal to `true` |
 | `MAILSLURP_API_KEY` | Authenticate MailSlurp-backed tests; required by `email.fixture.ts` and Docker Compose |
+| `REPORT_HOST` | Interface used by the automatic container report server; defaults to `0.0.0.0` in Compose |
+| `REPORT_PORT` | Port used by the automatic container report server; defaults to `8888` in Compose |
 | `E2E_IMAGE` | Select the Docker image used by Compose |
 | `E2E_BROWSER` | Select the browser used for the automatic container test run; defaults to `chromium` |
 | `COMPOSE_PROJECT_NAME` | Isolate Compose resources |
@@ -284,6 +292,8 @@ docker compose ps
 
 Docker Compose requires `MAILSLURP_API_KEY` in its calling environment and forwards it to the `tests` container. Keep the variable exported for later `docker compose` commands in the same shell.
 
+After the automatic test run completes, regardless of its exit code, the entrypoint serves the newest HTML report on `0.0.0.0:8888`. Compose publishes `8888:8888`, making it available at `http://localhost:8888` and through the host's network interfaces. Playwright reports can contain test data, screenshots, and traces, so use this mapping only on a trusted network or restrict it with host firewall rules. The Playwright exit code remains available in `/tmp/playwright-exit-code` while the report server keeps the container alive.
+
 The Compose service:
 
 - Builds `Dockerfile` unless `E2E_IMAGE` is supplied
@@ -292,7 +302,8 @@ The Compose service:
 - Mounts host `./reports` to `/app/reports`
 - Runs all tests automatically using `E2E_BROWSER` or Chromium
 - Writes the automatic run's exit code to `/tmp/playwright-exit-code`
-- Remains alive between test commands
+- Serves the completed run's newest HTML report on host port `8888`
+- Remains alive between test commands if the report server stops
 - Restarts automatically unless it was explicitly stopped
 
 Follow the automatic test run and read its exit code:

@@ -5,7 +5,7 @@ import { Command, CommanderError } from "commander";
 import { buildTestArguments } from "./playwright-arguments.cli";
 import { spawnPlaywright } from "./process-runner.cli";
 import { resolveReportDirectory } from "./report-resolver";
-import type { TestCommandMode, TestCommandOptions } from "./command-options.types";
+import type { ReportCommandOptions, TestCommandMode, TestCommandOptions } from "./command-options.types";
 import { parseFileSelector, parseNonEmptyValue, parsePositiveInteger, parseRegularExpression } from "./cli-args.validation";
 
 export async function runCli(argumentsList: readonly string[] = process.argv): Promise<number> {
@@ -58,9 +58,23 @@ Examples:
   const reportCommand = new Command("report")
     .description("Open an HTML report; defaults to the latest reports/*/html directory")
     .argument("[path]", "HTML report directory or index.html path", parseNonEmptyValue)
+    .option("--host <host>", "Host interface used by the report server", parseNonEmptyValue)
+    .option("--port <port>", "Port used by the report server", parsePositiveInteger)
     .action(async (reportPath: string | undefined) => {
       const reportDirectory = resolveReportDirectory(reportPath);
-      await execute(["show-report", reportDirectory]);
+      const options = reportCommand.opts<ReportCommandOptions>();
+      const reportArguments = ["show-report"];
+
+      if (options.host !== undefined) {
+        reportArguments.push("--host", options.host);
+      }
+
+      if (options.port !== undefined) {
+        reportArguments.push("--port", String(options.port));
+      }
+
+      reportArguments.push(reportDirectory);
+      await execute(reportArguments);
     });
 
   program.addCommand(reportCommand);

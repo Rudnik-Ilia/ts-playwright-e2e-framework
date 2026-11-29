@@ -9,4 +9,6 @@ COPY . .
 
 ENV CI=true
 
+EXPOSE 8888
+
 CMD ["bash", "./docker-entrypoint.sh"]
