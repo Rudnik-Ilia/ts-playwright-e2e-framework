@@ -1,0 +1,51 @@
+[
+  {
+    "email": "alex!morgan+signup@gmail.example",
+    "password": "Copper!Trail58Moon",
+    "nickname": "Alex Morgan",
+    "countryName": "United States",
+    "countryCode": "US"
+  },
+  {
+    "email": "sam%rivera@outlook.example",
+    "password": "Mango#Beacon73Sky",
+    "nickname": "Sam Rivera",
+    "countryName": "Canada",
+    "countryCode": "CA"
+  },
+  {
+    "email": "jordan-lee@yahoomail.example",
+    "password": "Quartz$Harbor26Leaf",
+    "nickname": "Jordan Lee",
+    "countryName": "Australia",
+    "countryCode": "AU"
+  },
+  {
+    "email": "Taylor89@icloud.example",
+    "password": "Cedar%Rocket49Wind",
+    "nickname": "Taylor Quinn",
+    "countryName": "United Kingdom",
+    "countryCode": "GB"
+  },
+  {
+    "email": "casey.braun@protonmail.example",
+    "password": "Violet&Comet81Hill",
+    "nickname": "Casey Braun",
+    "countryName": "Germany",
+    "countryCode": "DE"
+  },
+  {
+    "email": "morgan_dubois@mail.example.org",
+    "password": "Lantern*Ocean64Pine",
+    "nickname": "Morgan Dubois",
+    "countryName": "France",
+    "countryCode": "FR"
+  },
+  {
+    "email": "morgan=dubois@mail.example.org",
+    "password": "Lantern*Oceavewkvn64Pine",
+    "nickname": "Morgan Dubois",
+    "countryName": "France",
+    "countryCode": "FR"
+  }
+]

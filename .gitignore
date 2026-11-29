@@ -1,0 +1,9 @@
+.agents
+node_modules
+.git
+skills-lock.json
+.prettierrc
+reports
+artifacts
+.playwright-cli
+temp

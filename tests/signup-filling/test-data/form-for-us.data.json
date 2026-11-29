@@ -1,0 +1,92 @@
+[
+  {
+    "email": "avery.chen+signup@gmail.example",
+    "password": "Cobalt!Meadow72Kite",
+    "nickname": "Avery Chen",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "CA",
+    "stateName": "California"
+  },
+  {
+    "email": "riley_martin@outlook.example",
+    "password": "Maple#Orbit49Drift",
+    "nickname": "Riley Martin",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "NY",
+    "stateName": "New York"
+  },
+  {
+    "email": "devon-james@yahoo.example",
+    "password": "Saffron$Bridge83Lake",
+    "nickname": "Devon James",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "TX",
+    "stateName": "Texas"
+  },
+  {
+    "email": "Cameron42@icloud.example",
+    "password": "Marble%Falcon26Dawn",
+    "nickname": "Cameron Reed",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "FL",
+    "stateName": "Florida"
+  },
+  {
+    "email": "blair.patel@protonmail.example",
+    "password": "Indigo&Lantern57Cove",
+    "nickname": "Blair Patel",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "IL",
+    "stateName": "Illinois"
+  },
+  {
+    "email": "quinn+wa@fastmail.example",
+    "password": "Juniper*Cloud64Trail",
+    "nickname": "Quinn Flores",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "WA",
+    "stateName": "Washington"
+  },
+  {
+    "email": "emery.brooks@mail.example.org",
+    "password": "Coral^Summit38Pond",
+    "nickname": "Emery Brooks",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "MA",
+    "stateName": "Massachusetts"
+  },
+  {
+    "email": "kai_lee+co@example.net",
+    "password": "Amber!Glacier95Fern",
+    "nickname": "Kai Lee",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "CO",
+    "stateName": "Colorado"
+  },
+  {
+    "email": "robin-09@hey.example",
+    "password": "Velvet@Lagoon61Pine",
+    "nickname": "Robin Hayes",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "AZ",
+    "stateName": "Arizona"
+  },
+  {
+    "email": "jamie.park@zoho.example",
+    "password": "Silver#Prairie47Wave",
+    "nickname": "Jamie Park",
+    "countryCode": "US",
+    "countryName": "United States",
+    "stateCode": "OR",
+    "stateName": "Oregon"
+  }
+]
