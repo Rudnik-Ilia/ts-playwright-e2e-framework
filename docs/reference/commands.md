@@ -294,6 +294,8 @@ Docker Compose requires `MAILSLURP_API_KEY` in its calling environment and forwa
 
 After the automatic test run completes, regardless of its exit code, the entrypoint serves the newest HTML report on `0.0.0.0:8888`. Compose publishes `8888:8888`, making it available at `http://localhost:8888` and through the host's network interfaces. Playwright reports can contain test data, screenshots, and traces, so use this mapping only on a trusted network or restrict it with host firewall rules. The Playwright exit code remains available in `/tmp/playwright-exit-code` while the report server keeps the container alive.
 
+Closing the browser tab does not stop the Docker report server. Reopen `http://localhost:8888` while the `tests` container is running. A different port used by a manually started `npm run qa -- report --port <port>` process is available only while that separate process remains active.
+
 The Compose service:
 
 - Builds `Dockerfile` unless `E2E_IMAGE` is supplied
@@ -409,6 +411,16 @@ docker compose down --volumes --remove-orphans
 - Run at least one Playwright test first.
 - Confirm `reports/<report-id>/html/index.html` exists.
 - Supply the explicit report directory if newest-report resolution is not desired.
+
+### The Docker report page cannot be reached
+
+- Use `http://localhost:8888`, not a temporary port from a previously stopped local report process.
+- Wait for the automatic Playwright run to finish; the entrypoint starts the report server after report generation completes.
+- Confirm the container is running with `docker compose ps`.
+- If the `tests` service no longer exists, export `MAILSLURP_API_KEY` and recreate it with `docker compose up --detach --build`; wait for the automatic suite to finish.
+- Confirm the server started with `docker compose logs tests` and look for `Serving HTML report at http://0.0.0.0:8888`.
+- Check the endpoint with `curl --fail http://localhost:8888/ > /dev/null`.
+- If host port `8888` is already occupied, stop the conflicting process before recreating the container.
 
 ### A test passes alone but fails in parallel
 

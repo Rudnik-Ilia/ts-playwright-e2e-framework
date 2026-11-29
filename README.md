@@ -213,6 +213,26 @@ Exit code `0` means the suite passed. Any other value means the run failed.
 
 Open `http://localhost:8888` in a browser to inspect the same run's HTML report. Starting another test with `docker compose exec` creates a new report but does not restart the automatic report server; restart the container when you want it to serve the newest report from a later manual run.
 
+Closing the browser tab does not stop the Docker report server. Reopen the report at the same permanent address while the container is running:
+
+```text
+http://localhost:8888
+```
+
+Do not use a temporary port from a separately started local report server, such as `127.0.0.1:18888`, after that local process has stopped. Confirm the Docker server with:
+
+```bash
+docker compose ps
+curl --fail http://localhost:8888/ > /dev/null
+```
+
+If `docker compose ps` does not show the `tests` service, recreate it. The complete suite runs before the report becomes available again:
+
+```bash
+export MAILSLURP_API_KEY="<replacement-key>"
+docker compose up --detach --build
+```
+
 ### Work with the running container
 
 Run all tests again:
